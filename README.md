@@ -34,20 +34,32 @@ Abre o site no seu computador em http://localhost:4321 para ver as mudanças na 
 ```bash
 npm run build
 ```
-Gera o site final na pasta `dist/` — é essa pasta que vai para a hospedagem (Vercel).
+Gera o site final na pasta `dist/` (é o mesmo comando que o GitHub roda para publicar).
 
 ```bash
 npm run build:previa
 ```
 Gera uma versão de prévia com links relativos na pasta `dist-previa/` (para abrir os arquivos direto, sem servidor).
 
-## Antes de publicar no domínio oficial
+## Publicação (GitHub Pages)
 
-1. Preencher WhatsApp, e-mail e cidade em `src/config/site.ts`.
-2. Confirmar a história da empresa (página Sobre) e o CNPJ.
-3. Colocar os códigos do Google Analytics (G-...) e do Meta Pixel.
-4. Trocar `mostrarPendencias` para `false`.
-5. Publicar na Vercel e apontar o domínio msxhub.com.br (Registro.br).
+O site é publicado automaticamente pelo **GitHub Pages**: a cada mudança salva no ramo `main`, o GitHub gera e publica o site (arquivo `.github/workflows/publicar-site.yml`). Dá para acompanhar na aba **Actions** do repositório.
+
+Configuração feita uma única vez:
+
+1. No GitHub: **Settings → Pages → Build and deployment → Source: GitHub Actions**.
+2. Na mesma página, em **Custom domain**: `www.msxhub.com.br` → **Save**.
+3. No Registro.br (zona DNS de msxhub.com.br):
+   - `www` → tipo **CNAME** → `moacy01-ship-it.github.io`
+   - domínio principal (sem www) → tipo **A**, quatro entradas: `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`
+4. Quando o GitHub confirmar o domínio, marcar **Enforce HTTPS**.
+
+Observação: o plano gratuito do GitHub Pages é uma solução provisória para um site de empresa; quando fizer sentido, migrar para uma hospedagem comercial (ex.: Vercel Pro).
+
+## Pendências
+
+- E-mail institucional (a criar). Quando existir, preencher `email` em `src/config/site.ts`.
+- Google Analytics e Meta Pixel (preencher os códigos em `src/config/site.ts`).
 
 ## Identidade visual
 
