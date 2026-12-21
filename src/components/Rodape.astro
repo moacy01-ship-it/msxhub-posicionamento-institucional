@@ -23,7 +23,7 @@ const ano = new Date().getFullYear();
         <h2>Contato</h2>
         <ul>
           <li><Icone nome="whatsapp" />{wa ? <a href={wa} target="_blank" rel="noopener" data-evento="whatsapp">{telefoneFormatado()}</a> : <a href={l('/contato/')}>WhatsApp</a>}{!site.whatsapp && <Pendente texto="Número a confirmar" />}</li>
-          <li><Icone nome="email" />{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>E-mail</span>}{!site.email && <Pendente />}</li>
+          {(site.email || site.mostrarPendencias) && <li><Icone nome="email" />{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>E-mail</span>}{!site.email && <Pendente />}</li>}
           <li><Icone nome="instagram" /><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></li>
           <li><Icone nome="local" /><span>{site.cidade || 'Cidade'}</span>{!site.cidade && <Pendente />}</li>
         </ul>

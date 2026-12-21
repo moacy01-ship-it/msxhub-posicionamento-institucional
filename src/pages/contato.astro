@@ -62,7 +62,7 @@ const segmentosOpc = ['Educação', 'Comércio e varejo', 'Serviços e negócios
           <h2>Atendimento</h2>
           <ul>
             <li><span class="icone"><Icone nome="whatsapp" /></span><div><b>WhatsApp</b>{site.whatsapp ? <a href={linkWhatsapp()} target="_blank" rel="noopener" data-evento="whatsapp">{telefoneFormatado()}</a> : <span>Número<Pendente /></span>}</div></li>
-            <li><span class="icone"><Icone nome="email" /></span><div><b>E-mail</b><span>{site.email || 'Endereço'}{!site.email && <Pendente />}</span></div></li>
+            {(site.email || site.mostrarPendencias) && <li><span class="icone"><Icone nome="email" /></span><div><b>E-mail</b>{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>Endereço<Pendente /></span>}</div></li>}
             <li><span class="icone"><Icone nome="instagram" /></span><div><b>Instagram</b><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></div></li>
             <li><span class="icone"><Icone nome="local" /></span><div><b>Localização</b><span>{site.cidade || 'Cidade'}{!site.cidade && <Pendente />}</span></div></li>
           </ul>
