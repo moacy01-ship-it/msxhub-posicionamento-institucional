@@ -5,6 +5,7 @@ import BotaoContato from '../components/BotaoContato.astro';
 import Pendente from '../components/Pendente.astro';
 import Icone from '../components/Icone.astro';
 import { site } from '../config/site';
+import { linkWhatsapp, telefoneFormatado } from '../lib/link';
 const previa = process.env.PREVIEW === '1';
 const interesses = ['Consultoria Empresarial', 'Agência de Marketing', 'Tecnologia e IA', 'Consultoria e Marketing juntos', 'Ainda não sei'];
 const segmentosOpc = ['Educação', 'Comércio e varejo', 'Serviços e negócios locais', 'Pequena ou média empresa', 'Empresa em expansão', 'Outro'];
@@ -60,7 +61,7 @@ const segmentosOpc = ['Educação', 'Comércio e varejo', 'Serviços e negócios
         <div class="cartao">
           <h2>Atendimento</h2>
           <ul>
-            <li><span class="icone"><Icone nome="whatsapp" /></span><div><b>WhatsApp</b><span>{site.whatsapp ? `+${site.whatsapp}` : 'Número'}{!site.whatsapp && <Pendente />}</span></div></li>
+            <li><span class="icone"><Icone nome="whatsapp" /></span><div><b>WhatsApp</b>{site.whatsapp ? <a href={linkWhatsapp()} target="_blank" rel="noopener" data-evento="whatsapp">{telefoneFormatado()}</a> : <span>Número<Pendente /></span>}</div></li>
             <li><span class="icone"><Icone nome="email" /></span><div><b>E-mail</b><span>{site.email || 'Endereço'}{!site.email && <Pendente />}</span></div></li>
             <li><span class="icone"><Icone nome="instagram" /></span><div><b>Instagram</b><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></div></li>
             <li><span class="icone"><Icone nome="local" /></span><div><b>Localização</b><span>{site.cidade || 'Cidade'}{!site.cidade && <Pendente />}</span></div></li>

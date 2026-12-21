@@ -25,3 +25,11 @@ export function linkWhatsapp(mensagem = site.mensagemWhatsapp) {
   if (!site.whatsapp) return '';
   return `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(mensagem)}`;
 }
+
+// Mostra o número no formato brasileiro: (81) 99323-3888
+export function telefoneFormatado(numero = site.whatsapp) {
+  const n = numero.replace(/\D/g, '').replace(/^55/, '');
+  if (n.length === 11) return `(${n.slice(0, 2)}) ${n.slice(2, 7)}-${n.slice(7)}`;
+  if (n.length === 10) return `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
+  return numero;
+}

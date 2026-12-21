@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import Icone from './Icone.astro';
 import Pendente from './Pendente.astro';
 import { site, menu } from '../config/site';
-import { criarLink, linkWhatsapp } from '../lib/link';
+import { criarLink, linkWhatsapp, telefoneFormatado } from '../lib/link';
 const l = criarLink(Astro.url);
 const wa = linkWhatsapp();
 const ano = new Date().getFullYear();
@@ -22,7 +22,7 @@ const ano = new Date().getFullYear();
       <div class="contato">
         <h2>Contato</h2>
         <ul>
-          <li><Icone nome="whatsapp" />{wa ? <a href={wa} target="_blank" rel="noopener">WhatsApp</a> : <a href={l('/contato/')}>WhatsApp</a>}{!site.whatsapp && <Pendente texto="Número a confirmar" />}</li>
+          <li><Icone nome="whatsapp" />{wa ? <a href={wa} target="_blank" rel="noopener" data-evento="whatsapp">{telefoneFormatado()}</a> : <a href={l('/contato/')}>WhatsApp</a>}{!site.whatsapp && <Pendente texto="Número a confirmar" />}</li>
           <li><Icone nome="email" />{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>E-mail</span>}{!site.email && <Pendente />}</li>
           <li><Icone nome="instagram" /><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></li>
           <li><Icone nome="local" /><span>{site.cidade || 'Cidade'}</span>{!site.cidade && <Pendente />}</li>

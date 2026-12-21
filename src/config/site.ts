@@ -11,7 +11,7 @@ export const site = {
 
   // WhatsApp: só números, com 55 + DDD + número. Ex.: '5581999999999'
   // Enquanto estiver vazio, os botões levam para a página de contato.
-  whatsapp: '',
+  whatsapp: '5581993233888',
   mensagemWhatsapp: 'Olá, equipe MSXHUB! Vim pelo site e gostaria de conversar.',
 
   email: '', // ex.: 'contato@msxhub.com.br'
