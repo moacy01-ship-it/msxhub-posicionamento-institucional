@@ -33,3 +33,10 @@ export function telefoneFormatado(numero = site.whatsapp) {
   if (n.length === 10) return `(${n.slice(0, 2)}) ${n.slice(2, 6)}-${n.slice(6)}`;
   return numero;
 }
+
+// CNPJ no formato 00.000.000/0000-00
+export function cnpjFormatado(numero = site.cnpj) {
+  const n = numero.replace(/\D/g, '');
+  if (n.length !== 14) return numero;
+  return `${n.slice(0, 2)}.${n.slice(2, 5)}.${n.slice(5, 8)}/${n.slice(8, 12)}-${n.slice(12)}`;
+}

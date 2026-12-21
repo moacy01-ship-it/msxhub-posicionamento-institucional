@@ -23,6 +23,8 @@ const dadosEstruturados = {
   slogan: site.assinatura,
   description: site.descricao,
   areaServed: 'BR',
+  ...(site.cidadeNome ? { address: { '@type': 'PostalAddress', addressLocality: site.cidadeNome, addressRegion: site.estado, addressCountry: 'BR' } } : {}),
+  ...(site.cnpj ? { taxID: site.cnpj } : {}),
   sameAs: [`https://www.instagram.com/${site.instagram}/`],
   ...(site.email ? { email: site.email } : {}),
   ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),

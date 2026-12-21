@@ -16,7 +16,10 @@ export const site = {
 
   email: '', // ex.: 'contato@msxhub.com.br'
   instagram: 'msxhub.oficial',
-  cidade: '', // ex.: 'Recife – PE'
+  cidade: 'Recife – PE',
+  cidadeNome: 'Recife',
+  estado: 'PE',
+  cnpj: '61790322000176', // só números
 
   // Medição (deixe vazio até ter os códigos)
   googleAnalytics: '', // ex.: 'G-XXXXXXXXXX'

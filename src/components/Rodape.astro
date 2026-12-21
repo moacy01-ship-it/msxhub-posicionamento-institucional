@@ -3,7 +3,7 @@ import Logo from './Logo.astro';
 import Icone from './Icone.astro';
 import Pendente from './Pendente.astro';
 import { site, menu } from '../config/site';
-import { criarLink, linkWhatsapp, telefoneFormatado } from '../lib/link';
+import { criarLink, linkWhatsapp, telefoneFormatado, cnpjFormatado } from '../lib/link';
 const l = criarLink(Astro.url);
 const wa = linkWhatsapp();
 const ano = new Date().getFullYear();
@@ -30,7 +30,7 @@ const ano = new Date().getFullYear();
       </div>
     </div>
     <div class="base">
-      <p>© {ano} {site.nome}. Todos os direitos reservados. <span class="cnpj">CNPJ<Pendente /></span></p>
+      <p>© {ano} {site.nome}. Todos os direitos reservados. <span class="cnpj">CNPJ {site.cnpj ? cnpjFormatado() : <Pendente />}</span></p>
       <p>www.msxhub.com.br</p>
     </div>
   </div>
