@@ -27,7 +27,7 @@ export const site = {
 
   // true = mostra etiquetas "A confirmar" nos textos que ainda precisam de dados reais.
   // Troque para false antes de publicar o site oficial.
-  mostrarPendencias: true,
+  mostrarPendencias: false,
 };
 
 export const menu = [
