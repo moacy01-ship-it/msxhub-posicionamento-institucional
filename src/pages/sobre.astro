@@ -1,0 +1,85 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import Chamada from '../components/Chamada.astro';
+import Pendente from '../components/Pendente.astro';
+import Icone from '../components/Icone.astro';
+import { diferenciais, metodo } from '../data/conteudo';
+import { site } from '../config/site';
+import { criarLink } from '../lib/link';
+const l = criarLink(Astro.url);
+---
+<Base
+  titulo="Sobre nós"
+  descricao="Conheça a MSXHUB: consultoria empresarial e agência de marketing que integra estratégia, gestão, comunicação e tecnologia para impulsionar empresas e instituições."
+  busca="Página Sobre nós da MSXHUB: história, propósito, diferenciais e forma de trabalho da consultoria e agência de marketing. Fundo azul-marinho com a logo MS HUB em destaque."
+>
+  <TopoPagina rotulo="Sobre nós" titulo="Uma empresa, duas frentes e um objetivo: o crescimento do seu negócio." texto="A MSXHUB atua em duas frentes complementares — Consultoria Empresarial e Agência de Marketing — integrando estratégia, gestão, comunicação e tecnologia para impulsionar o crescimento de empresas e instituições.">
+    <div slot="ilustra" class="selo">
+      <img src={l('/logo-ms-hub-3d.jpg')} alt="Logo MS HUB em 3D, branca, com brilho azul sobre fundo azul-marinho" width="1254" height="1254" loading="eager" />
+    </div>
+  </TopoPagina>
+
+  <section class="faixa">
+    <div class="miolo duas">
+      <div>
+        <span class="rotulo">Nossa história</span>
+        <h2>Nascemos para unir quem pensa a estratégia e quem executa o marketing.<Pendente texto="História a confirmar" /></h2>
+      </div>
+      <div class="textos">
+        <p class="lead">Muitas empresas contratam a gestão de um lado e o marketing de outro — e os dois raramente conversam. A MSXHUB nasceu para resolver isso.</p>
+        <p>Reunimos, em uma mesma equipe, a visão de negócio da consultoria e a capacidade de execução de uma agência. Assim, cada campanha parte de um objetivo de gestão, e cada decisão de gestão considera como a marca se comunica com o mercado.</p>
+        <p>Trabalhamos com empresas de diferentes portes e com instituições de ensino que querem crescer com organização, posicionamento claro e resultados mensuráveis.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa escura">
+    <div class="miolo proposito">
+      <div>
+        <span class="rotulo">Propósito</span>
+        <p class="frase">Ajudar empresas e instituições a crescer com estratégia, gestão e comunicação trabalhando juntas.</p>
+      </div>
+      <div class="assina">
+        <span class="rotulo">Assinatura</span>
+        <p>{site.nome} — {site.assinatura}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="miolo">
+      <div class="cabeca">
+        <span class="rotulo">Diferenciais</span>
+        <h2>Por que a MSXHUB.</h2>
+      </div>
+      <ul class="servicos">
+        {diferenciais.map((s) => <li><span class="icone"><Icone nome={s.icone} /></span><div><h3>{s.titulo}</h3><p>{s.texto}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa metodo">
+    <div class="miolo">
+      <div class="cabeca">
+        <span class="rotulo">Como trabalhamos</span>
+        <h2>Método antes de ação.</h2>
+      </div>
+      <ol class="etapas">{metodo.map((m) => <li><h3>{m.titulo}</h3><p>{m.texto}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <Chamada />
+</Base>
+<style>
+  .selo { width: min(100%, 420px); aspect-ratio: 1; border-radius: 28px; overflow: hidden; box-shadow: 0 30px 80px rgba(31, 94, 255, .35), 0 0 0 1px rgba(127, 176, 255, .25); }
+  .selo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .duas { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 28px clamp(32px, 6vw, 96px); }
+  .textos { display: grid; gap: 18px; color: var(--apoio); }
+  .textos .lead { color: var(--tinta); font-weight: 500; }
+  .proposito { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: end; }
+  .frase { font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
+  .assina p { font-size: 19px; font-weight: 600; color: var(--apoio-escuro); }
+  .metodo { padding-top: 0; }
+  @media (max-width: 820px) { .duas, .proposito { grid-template-columns: minmax(0, 1fr); } }
+</style>

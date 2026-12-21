@@ -1,0 +1,18 @@
+---
+import BotaoContato from './BotaoContato.astro';
+interface Props { titulo?: string; texto?: string; mensagem?: string }
+const {
+  titulo = 'Vamos conversar sobre o crescimento da sua empresa?',
+  texto = 'Para empresários, gestores e mantenedores de instituições de ensino que querem crescer com estratégia, gestão e marketing trabalhando juntos.',
+  mensagem,
+} = Astro.props;
+---
+<section class="faixa eletrica chamada">
+  <div class="miolo">
+    <div>
+      <h2>{titulo}</h2>
+      <p class="lead">{texto}</p>
+    </div>
+    <div class="botoes"><BotaoContato estilo="claro" mensagem={mensagem} /></div>
+  </div>
+</section>

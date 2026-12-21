@@ -1,0 +1,24 @@
+---
+// Logo MS HUB redesenhada em vetor a partir da logo 3D original
+// + nome MSXHUB. "tom" = 'claro' (fundo escuro) ou 'escuro' (fundo claro).
+interface Props { tom?: 'claro' | 'escuro'; tamanho?: number; comNome?: boolean }
+const { tom = 'claro', tamanho = 34, comNome = true } = Astro.props;
+const cor = tom === 'claro' ? '#ffffff' : '#0a1d3f';
+---
+<span class:list={['logo', tom]}>
+  <svg class="mono" viewBox="0 0 262 390" style={`height:${tamanho}px`} aria-hidden="true">
+    <path fill={cor} d="M4 10 126 81 258 4V211L210 183V92L126 142 4 71Z" />
+    <path fill={cor} d="M4 104 258 251V314L130 386 4 312V200L48 226V290L130 338 210 291V283L4 164Z" />
+  </svg>
+  {comNome && <span class="nome">MSX<b>HUB</b></span>}
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 12px; }
+  .mono { width: auto; flex: none; filter: drop-shadow(0 0 10px rgba(31, 94, 255, 0.55)); }
+  .escuro .mono { filter: none; }
+  .nome { font-weight: 800; font-size: 21px; letter-spacing: 0.02em; line-height: 1; }
+  .nome b { font-weight: 800; color: #7fb0ff; }
+  .escuro .nome { color: #0a1d3f; }
+  .escuro .nome b { color: #1f5eff; }
+  .claro .nome { color: #fff; }
+</style>

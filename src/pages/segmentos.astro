@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import Chamada from '../components/Chamada.astro';
+import BotaoContato from '../components/BotaoContato.astro';
+import Icone from '../components/Icone.astro';
+import { segmentos } from '../data/conteudo';
+const [educacao, ...outros] = segmentos;
+---
+<Base
+  titulo="Segmentos"
+  descricao="Segmentos atendidos pela MSXHUB: educação (escolas, colégios e ensino superior), comércio e varejo, serviços e negócios locais, pequenas e médias empresas e empresas em expansão."
+  busca="Página de segmentos da MSXHUB: educação, comércio e varejo, serviços e negócios locais, pequenas e médias empresas e empresas em expansão, com os desafios de cada um. Visual azul-marinho e branco."
+>
+  <TopoPagina rotulo="Segmentos de atuação" titulo="Soluções para cada mercado, com especialidade em educação." texto="Cada segmento tem seus próprios desafios de gestão e de comunicação. Adaptamos a estratégia ao mercado de cada cliente." />
+
+  <section class="faixa edu escura">
+    <div class="miolo duas">
+      <div class="txt">
+        <span class="icone grande"><Icone nome={educacao.icone} /></span>
+        <span class="rotulo">{educacao.sub}</span>
+        <h2>{educacao.titulo}</h2>
+        <p class="lead">{educacao.texto}</p>
+        <div class="botoes"><BotaoContato texto="Falar sobre minha instituição" mensagem="Olá, equipe MSXHUB! Represento uma instituição de ensino e quero conversar." /></div>
+      </div>
+      <div>
+        <h3 class="sub">Como apoiamos instituições de ensino</h3>
+        <ul class="desafios">{educacao.desafios.map((d) => <li><Icone nome="check" />{d}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="miolo lista-seg">
+      {outros.map((s) => (
+        <article>
+          <span class="icone"><Icone nome={s.icone} /></span>
+          <div>
+            <h2>{s.titulo}</h2>
+            <p class="sub-c">{s.sub}</p>
+            <p>{s.texto}</p>
+          </div>
+          <ul>{s.desafios.map((d) => <li>{d}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <Chamada titulo="Não encontrou seu segmento? Conte para nós sobre o seu negócio." />
+</Base>
+<style>
+  .duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px clamp(32px, 6vw, 96px); align-items: start; }
+  .txt { display: grid; gap: 18px; }
+  .icone.grande { width: 64px; height: 64px; border-radius: 16px; }
+  .icone.grande :global(svg) { width: 32px; height: 32px; }
+  .sub { font-size: 20px; margin-bottom: 8px; }
+  .desafios li { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--linha-escura); font-weight: 600; font-size: 18px; }
+  .desafios :global(svg) { width: 22px; height: 22px; flex: none; color: var(--ceu); margin-top: 3px; }
+  .lista-seg { display: grid; }
+  .lista-seg article { display: grid; grid-template-columns: 48px minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px clamp(20px, 4vw, 56px); padding: 36px 0; border-top: 1px solid var(--linha); }
+  .lista-seg article:last-child { border-bottom: 1px solid var(--linha); }
+  .lista-seg h2 { font-size: clamp(24px, 2.4vw, 30px); }
+  .sub-c { color: var(--eletrico); font-weight: 700; margin: 6px 0 10px; }
+  .lista-seg p:not(.sub-c) { color: var(--apoio); }
+  .lista-seg ul { list-style: disc; padding-left: 1.2em; color: var(--tinta); display: grid; gap: 8px; align-content: start; }
+  .lista-seg li::marker { color: var(--eletrico); }
+  @media (max-width: 820px) { .duas { grid-template-columns: minmax(0, 1fr); } .lista-seg article { grid-template-columns: 48px minmax(0, 1fr); } .lista-seg ul { grid-column: 2; } }
+</style>

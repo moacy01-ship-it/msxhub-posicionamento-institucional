@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import IlustraConsultoria from '../components/IlustraConsultoria.astro';
+import BotaoContato from '../components/BotaoContato.astro';
+import Chamada from '../components/Chamada.astro';
+import Icone from '../components/Icone.astro';
+import { consultoria, metodo } from '../data/conteudo';
+const quando = [
+  'A empresa cresceu, mas a gestão não acompanhou.',
+  'As vendas oscilam e não há clareza sobre o porquê.',
+  'Faltam indicadores para tomar decisões com segurança.',
+  'A concorrência aumentou e é preciso se diferenciar.',
+  'Há planos de expansão: novas unidades, mercados ou produtos.',
+  'A instituição de ensino precisa captar e reter mais alunos.',
+];
+const msg = 'Olá, equipe MSXHUB! Quero conversar sobre consultoria empresarial.';
+---
+<Base
+  titulo="Consultoria Empresarial"
+  descricao="Consultoria empresarial MSXHUB: diagnóstico e planejamento estratégico, inteligência de mercado, processos e indicadores (BI), experiência do cliente, estratégias comerciais e gestão educacional."
+  busca="Página de Consultoria Empresarial da MSXHUB: diagnóstico, planejamento estratégico, inteligência de mercado, BI, experiência do cliente, estratégia comercial e gestão educacional. Fundo azul-marinho com ilustração de painel de planejamento."
+>
+  <TopoPagina rotulo="Consultoria Empresarial" titulo="Inteligência estratégica para decisões que transformam negócios." texto="Desenvolvemos soluções para melhorar a gestão, estruturar processos, fortalecer o relacionamento com clientes e identificar oportunidades de crescimento.">
+    <div class="botoes"><BotaoContato texto="Quero uma consultoria" mensagem={msg} /></div>
+    <IlustraConsultoria slot="ilustra" />
+  </TopoPagina>
+
+  <section class="faixa">
+    <div class="miolo">
+      <div class="cabeca">
+        <span class="rotulo">Serviços de consultoria</span>
+        <h2>Gestão, estratégia e mercado com profundidade.</h2>
+      </div>
+      <ul class="servicos">
+        {consultoria.map((s) => <li><span class="icone"><Icone nome={s.icone} /></span><div><h3>{s.titulo}</h3><p>{s.texto}</p></div></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa escura">
+    <div class="miolo quando">
+      <div>
+        <span class="rotulo">Quando contratar</span>
+        <h2>Sinais de que é hora de uma consultoria.</h2>
+      </div>
+      <ul>
+        {quando.map((q) => <li><Icone nome="check" />{q}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="faixa">
+    <div class="miolo">
+      <div class="cabeca">
+        <span class="rotulo">Como funciona</span>
+        <h2>Um processo claro, do diagnóstico ao acompanhamento.</h2>
+      </div>
+      <ol class="etapas">{metodo.map((m) => <li><h3>{m.titulo}</h3><p>{m.texto}</p></li>)}</ol>
+    </div>
+  </section>
+
+  <Chamada titulo="Vamos fazer o diagnóstico da sua empresa?" mensagem={msg} />
+</Base>
+<style>
+  .quando { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px clamp(32px, 6vw, 96px); }
+  .quando ul { display: grid; }
+  .quando li { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid var(--linha-escura); font-size: 18px; font-weight: 600; }
+  .quando :global(svg) { width: 22px; height: 22px; flex: none; color: var(--ceu); margin-top: 3px; }
+  @media (max-width: 820px) { .quando { grid-template-columns: minmax(0, 1fr); } }
+</style>

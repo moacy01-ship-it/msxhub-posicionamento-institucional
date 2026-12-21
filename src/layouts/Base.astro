@@ -1,0 +1,104 @@
+---
+import '../styles/global.css';
+import Cabecalho from '../components/Cabecalho.astro';
+import Rodape from '../components/Rodape.astro';
+import WhatsFlutuante from '../components/WhatsFlutuante.astro';
+import { site } from '../config/site';
+import { criarLink } from '../lib/link';
+
+interface Props { titulo: string; descricao?: string; busca?: string }
+const { titulo, descricao = site.descricao, busca } = Astro.props;
+const l = criarLink(Astro.url);
+const previa = process.env.PREVIEW === '1';
+const tituloCompleto = titulo === site.nome ? `${site.nome} — Consultoria e Agência de Marketing` : `${titulo} | ${site.nome}`;
+const canonico = new URL(Astro.url.pathname.replace(/\.html$/, '/').replace(/index\/$/, ''), site.dominio).href;
+const imagem = new URL('/og-msxhub.png', site.dominio).href;
+const dadosEstruturados = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: site.nome,
+  url: site.dominio,
+  logo: new URL('/favicon.svg', site.dominio).href,
+  image: imagem,
+  slogan: site.assinatura,
+  description: site.descricao,
+  areaServed: 'BR',
+  sameAs: [`https://www.instagram.com/${site.instagram}/`],
+  ...(site.email ? { email: site.email } : {}),
+  ...(site.whatsapp ? { telephone: `+${site.whatsapp}` } : {}),
+  knowsAbout: ['Consultoria empresarial', 'Planejamento estratégico', 'Marketing digital', 'Tráfego pago', 'Branding', 'Gestão educacional', 'Inteligência artificial'],
+};
+---
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{tituloCompleto}</title>
+    {previa && busca && <meta name="claude:search" content={busca} />}
+    <meta name="description" content={descricao} />
+    <link rel="canonical" href={canonico} />
+    <meta name="theme-color" content="#0a1d3f" />
+    <link rel="icon" type="image/svg+xml" href={l('/favicon.svg')} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={site.nome} />
+    <meta property="og:title" content={tituloCompleto} />
+    <meta property="og:description" content={descricao} />
+    <meta property="og:url" content={canonico} />
+    <meta property="og:image" content={imagem} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <script type="application/ld+json" set:html={JSON.stringify(dadosEstruturados)} />
+
+    {site.googleAnalytics && (
+      <Fragment>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${site.googleAnalytics}`}></script>
+        <script is:inline define:vars={{ id: site.googleAnalytics }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          gtag('js', new Date());
+          gtag('config', id);
+        </script>
+      </Fragment>
+    )}
+    {site.metaPixel && (
+      <script is:inline define:vars={{ id: site.metaPixel }}>
+        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
+        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
+        document,'script','https://connect.facebook.net/en_US/fbevents.js');
+        fbq('init', id);
+        fbq('track', 'PageView');
+      </script>
+    )}
+  </head>
+  <body>
+    <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+    <Cabecalho />
+    <main id="conteudo">
+      <slot />
+    </main>
+    <Rodape />
+    <WhatsFlutuante />
+    <script is:inline>
+    {
+      // Registra cliques no WhatsApp como conversão (GA4 e Meta Pixel, quando configurados)
+      document.addEventListener('click', (e) => {
+        const a = e.target.closest && e.target.closest('[data-evento="whatsapp"]');
+        if (!a) return;
+        if (window.gtag) window.gtag('event', 'contato_whatsapp');
+        if (window.fbq) window.fbq('track', 'Contact');
+      });
+    }
+    </script>
+    <slot name="fim" />
+  </body>
+</html>
+<style is:global>
+  .pular { position: absolute; left: -9999px; top: 8px; z-index: 100; background: #fff; color: #0a1d3f; padding: 10px 16px; border-radius: 8px; font-weight: 700; }
+  .pular:focus { left: 12px; }
+</style>

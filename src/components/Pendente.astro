@@ -1,0 +1,7 @@
+---
+// Etiqueta "A confirmar" — some do site quando mostrarPendencias = false
+import { site } from '../config/site';
+interface Props { texto?: string }
+const { texto = 'A confirmar' } = Astro.props;
+---
+{site.mostrarPendencias && <span class="pendente">{texto}</span>}

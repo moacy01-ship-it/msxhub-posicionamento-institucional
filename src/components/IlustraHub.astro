@@ -1,0 +1,116 @@
+---
+// Ilustração da página inicial: a logo MS HUB como "hub" central,
+// conectando Consultoria, Marketing e Tecnologia e IA.
+---
+<svg class="hub" viewBox="0 0 640 600" role="img" aria-labelledby="hub-t">
+  <title id="hub-t">A marca MS HUB no centro, conectando Consultoria, Marketing e Tecnologia e IA</title>
+  <defs>
+    <radialGradient id="hb-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#2f6bff" stop-opacity=".75" />
+      <stop offset=".55" stop-color="#1f5eff" stop-opacity=".22" />
+      <stop offset="1" stop-color="#1f5eff" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="hb-card" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173a86" />
+      <stop offset="1" stop-color="#0b2155" />
+    </linearGradient>
+    <linearGradient id="hb-area" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4d8bff" stop-opacity=".55" />
+      <stop offset="1" stop-color="#4d8bff" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="hb-bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9cc2ff" />
+      <stop offset="1" stop-color="#1f5eff" />
+    </linearGradient>
+    <linearGradient id="hb-mono" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffffff" />
+      <stop offset="1" stop-color="#dfe7f5" />
+    </linearGradient>
+    <filter id="hb-blur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+    <symbol id="hb-m" viewBox="0 0 262 390">
+      <path d="M4 10 126 81 258 4V211L210 183V92L126 142 4 71Z" />
+      <path d="M4 104 258 251V314L130 386 4 312V200L48 226V290L130 338 210 291V283L4 164Z" />
+    </symbol>
+  </defs>
+
+  <!-- brilho e órbitas -->
+  <circle cx="320" cy="300" r="250" fill="url(#hb-glow)" />
+  <circle cx="320" cy="300" r="168" fill="none" stroke="#7fb0ff" stroke-opacity=".22" stroke-dasharray="2 9" />
+  <circle cx="320" cy="300" r="250" fill="none" stroke="#7fb0ff" stroke-opacity=".14" />
+  <circle cx="152" cy="300" r="4" fill="#7fb0ff" /><circle cx="488" cy="300" r="4" fill="#7fb0ff" opacity=".7" />
+  <circle cx="320" cy="50" r="3" fill="#7fb0ff" opacity=".6" /><circle cx="143" cy="477" r="3" fill="#7fb0ff" opacity=".6" />
+
+  <!-- conexões -->
+  <g fill="none" stroke="#4d8bff" stroke-width="2" stroke-dasharray="6 6">
+    <path d="M286 236 C 268 214, 252 200, 236 192" />
+    <path d="M366 262 C 380 248, 392 236, 404 228" />
+    <path d="M320 392 C 320 404, 318 414, 314 424" />
+  </g>
+  <g fill="#9cc2ff"><circle cx="286" cy="236" r="4" /><circle cx="366" cy="262" r="4" /><circle cx="320" cy="392" r="4" /></g>
+
+  <!-- logo central em 3D: brilho, lateral e face -->
+  <use href="#hb-m" x="262" y="214" width="116" height="172" fill="#1f5eff" filter="url(#hb-blur)" opacity=".95" />
+  <use href="#hb-m" x="266" y="219" width="116" height="172" fill="#8fa6cf" />
+  <use href="#hb-m" x="262" y="214" width="116" height="172" fill="url(#hb-mono)" />
+  <text x="315" y="341" text-anchor="middle" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="20" fill="#ffffff" textLength="34" lengthAdjust="spacingAndGlyphs">HUB</text>
+
+  <!-- Consultoria -->
+  <g>
+    <rect x="34" y="58" width="226" height="150" rx="16" fill="#020818" opacity=".45" />
+    <rect x="22" y="44" width="226" height="150" rx="16" fill="url(#hb-card)" stroke="#7fb0ff" stroke-opacity=".35" />
+    <path d="M40 44.5h190" stroke="#ffffff" stroke-opacity=".35" />
+    <circle cx="48" cy="74" r="12" fill="#1f5eff" />
+    <path d="M42 74.5l4 4 8-8" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="70" y="80" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" fill="#fff">Consultoria</text>
+    <g font-family="Manrope, Arial, sans-serif" font-size="14" font-weight="600" fill="#c9d8f5">
+      <rect x="40" y="102" width="16" height="16" rx="4" fill="#1f5eff" /><path d="M43.5 110l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" />
+      <text x="66" y="115">Diagnóstico</text>
+      <rect x="40" y="130" width="16" height="16" rx="4" fill="#1f5eff" /><path d="M43.5 138l3 3 6-6" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" />
+      <text x="66" y="143">Planejamento</text>
+      <rect x="40.75" y="158.75" width="14.5" height="14.5" rx="4" fill="none" stroke="#7fb0ff" stroke-width="1.5" />
+      <text x="66" y="171">Indicadores</text>
+    </g>
+    <rect x="172" y="164" width="58" height="8" rx="4" fill="#ffffff" fill-opacity=".14" />
+    <rect x="172" y="164" width="36" height="8" rx="4" fill="#4d8bff" />
+  </g>
+
+  <!-- Marketing -->
+  <g>
+    <rect x="414" y="134" width="210" height="178" rx="16" fill="#020818" opacity=".45" />
+    <rect x="402" y="120" width="210" height="178" rx="16" fill="url(#hb-card)" stroke="#7fb0ff" stroke-opacity=".35" />
+    <path d="M420 120.5h174" stroke="#ffffff" stroke-opacity=".35" />
+    <text x="422" y="154" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" fill="#fff">Marketing</text>
+    <path d="M422 246 L452 232 L480 238 L512 210 L540 214 L588 174 V262 H422Z" fill="url(#hb-area)" />
+    <path d="M422 246 L452 232 L480 238 L512 210 L540 214 L588 174" fill="none" stroke="#9cc2ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+    <circle cx="588" cy="174" r="9" fill="#1f5eff" opacity=".45" /><circle cx="588" cy="174" r="5" fill="#ffffff" />
+    <path d="M422 262.5h168" stroke="#7fb0ff" stroke-opacity=".3" />
+    <g font-family="Manrope, Arial, sans-serif" font-size="12" font-weight="700">
+      <rect x="422" y="270" width="72" height="20" rx="10" fill="#1f5eff" /><text x="458" y="284" text-anchor="middle" fill="#fff">Meta Ads</text>
+      <rect x="500" y="270" width="86" height="20" rx="10" fill="#ffffff" fill-opacity=".12" /><text x="543" y="284" text-anchor="middle" fill="#dbe7ff">Google Ads</text>
+    </g>
+  </g>
+
+  <!-- Tecnologia e IA -->
+  <g>
+    <rect x="134" y="438" width="318" height="132" rx="16" fill="#020818" opacity=".45" />
+    <rect x="122" y="424" width="318" height="132" rx="16" fill="url(#hb-card)" stroke="#7fb0ff" stroke-opacity=".35" />
+    <path d="M140 424.5h282" stroke="#ffffff" stroke-opacity=".35" />
+    <text x="142" y="458" font-family="Manrope, Arial, sans-serif" font-weight="800" font-size="18" fill="#fff">Tecnologia e IA</text>
+    <g stroke="#7fb0ff" stroke-opacity=".7" stroke-width="1.6">
+      <path d="M160 506 L196 486 L232 512 L196 534 Z M196 486 L196 534 M160 506 L232 512" fill="none" />
+    </g>
+    <g fill="#9cc2ff"><circle cx="160" cy="506" r="6" /><circle cx="196" cy="486" r="6" /><circle cx="232" cy="512" r="6" /><circle cx="196" cy="534" r="6" /></g>
+    <circle cx="196" cy="486" r="11" fill="none" stroke="#1f5eff" stroke-width="2" />
+    <g>
+      <rect x="282" y="500" width="20" height="38" rx="4" fill="url(#hb-bar)" />
+      <rect x="310" y="486" width="20" height="52" rx="4" fill="url(#hb-bar)" />
+      <rect x="338" y="472" width="20" height="66" rx="4" fill="url(#hb-bar)" />
+      <rect x="366" y="490" width="20" height="48" rx="4" fill="url(#hb-bar)" />
+      <rect x="394" y="462" width="20" height="76" rx="4" fill="url(#hb-bar)" />
+      <path d="M276 538.5h144" stroke="#7fb0ff" stroke-opacity=".4" />
+    </g>
+  </g>
+</svg>
+<style>
+  .hub { width: 100%; height: auto; display: block; overflow: visible; }
+</style>

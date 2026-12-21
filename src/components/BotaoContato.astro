@@ -1,0 +1,12 @@
+---
+// Botão principal de conversão: abre o WhatsApp (ou a página de contato, se o número ainda não foi informado)
+import Icone from './Icone.astro';
+import { criarLink, linkWhatsapp } from '../lib/link';
+interface Props { texto?: string; mensagem?: string; estilo?: '' | 'claro' | 'contorno' }
+const { texto = 'Fale com nossa equipe', mensagem, estilo = '' } = Astro.props;
+const l = criarLink(Astro.url);
+const wa = linkWhatsapp(mensagem);
+---
+{wa
+  ? <a class:list={['botao', estilo]} href={wa} target="_blank" rel="noopener" data-evento="whatsapp"><Icone nome="whatsapp" />{texto}</a>
+  : <a class:list={['botao', estilo]} href={l('/contato/')}><Icone nome="whatsapp" />{texto}</a>}

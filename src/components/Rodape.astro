@@ -1,0 +1,53 @@
+---
+import Logo from './Logo.astro';
+import Icone from './Icone.astro';
+import Pendente from './Pendente.astro';
+import { site, menu } from '../config/site';
+import { criarLink, linkWhatsapp } from '../lib/link';
+const l = criarLink(Astro.url);
+const wa = linkWhatsapp();
+const ano = new Date().getFullYear();
+---
+<footer class="faixa noite rod">
+  <div class="miolo">
+    <div class="topo">
+      <div class="marca">
+        <Logo tamanho={48} />
+        <p class="assinatura">{site.nome} — {site.assinatura}</p>
+        <p class="areas">Consultoria Empresarial · Agência de Marketing · Tecnologia e IA</p>
+      </div>
+      <nav aria-label="Mapa do site">
+        <ul>{menu.map((m) => <li><a href={l(m.href)}>{m.texto}</a></li>)}</ul>
+      </nav>
+      <div class="contato">
+        <h2>Contato</h2>
+        <ul>
+          <li><Icone nome="whatsapp" />{wa ? <a href={wa} target="_blank" rel="noopener">WhatsApp</a> : <a href={l('/contato/')}>WhatsApp</a>}{!site.whatsapp && <Pendente texto="Número a confirmar" />}</li>
+          <li><Icone nome="email" />{site.email ? <a href={`mailto:${site.email}`}>{site.email}</a> : <span>E-mail</span>}{!site.email && <Pendente />}</li>
+          <li><Icone nome="instagram" /><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></li>
+          <li><Icone nome="local" /><span>{site.cidade || 'Cidade'}</span>{!site.cidade && <Pendente />}</li>
+        </ul>
+      </div>
+    </div>
+    <div class="base">
+      <p>© {ano} {site.nome}. Todos os direitos reservados. <span class="cnpj">CNPJ<Pendente /></span></p>
+      <p>www.msxhub.com.br</p>
+    </div>
+  </div>
+</footer>
+<style>
+  .rod { padding-bottom: 36px; }
+  .topo { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 40px 56px; }
+  .marca { display: grid; gap: 18px; align-content: start; }
+  .assinatura { font-size: 19px; font-weight: 700; max-width: 26ch; line-height: 1.35; }
+  .areas { color: #b8c6de; font-size: 15px; }
+  nav ul { columns: 2; column-gap: 24px; }
+  nav li { break-inside: avoid; }
+  nav a, .contato a { color: #c9d6ee; text-decoration: none; display: inline-block; padding: 7px 0; }
+  nav a:hover, .contato a:hover { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  .contato h2 { font-size: 17px; letter-spacing: 0; margin-bottom: 10px; }
+  .contato li { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; color: #c9d6ee; min-height: 40px; }
+  .contato :global(svg) { width: 20px; height: 20px; color: #7fb0ff; flex: none; }
+  .base { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(127, 176, 255, 0.16); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #93a3c0; font-size: 14px; }
+  @media (max-width: 900px) { .topo { grid-template-columns: minmax(0, 1fr); } }
+</style>

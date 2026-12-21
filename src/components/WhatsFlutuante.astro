@@ -1,0 +1,14 @@
+---
+import Icone from './Icone.astro';
+import { criarLink, linkWhatsapp } from '../lib/link';
+const l = criarLink(Astro.url);
+const wa = linkWhatsapp();
+---
+<a class="flutuante" href={wa || l('/contato/')} target={wa ? '_blank' : undefined} rel={wa ? 'noopener' : undefined} aria-label="Fale com a MSXHUB pelo WhatsApp" data-evento="whatsapp">
+  <Icone nome="whatsapp" />
+</a>
+<style>
+  .flutuante { position: fixed; right: max(18px, env(safe-area-inset-right, 0px)); bottom: max(18px, env(safe-area-inset-bottom, 0px)); z-index: 60; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: #1fae5b; color: #fff; box-shadow: 0 10px 30px rgba(5, 15, 40, 0.35); transition: transform .15s ease; }
+  .flutuante:hover { transform: scale(1.06); }
+  .flutuante :global(svg) { width: 30px; height: 30px; }
+</style>

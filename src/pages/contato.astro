@@ -1,0 +1,151 @@
+---
+import Base from '../layouts/Base.astro';
+import TopoPagina from '../components/TopoPagina.astro';
+import BotaoContato from '../components/BotaoContato.astro';
+import Pendente from '../components/Pendente.astro';
+import Icone from '../components/Icone.astro';
+import { site } from '../config/site';
+const previa = process.env.PREVIEW === '1';
+const interesses = ['Consultoria Empresarial', 'Agência de Marketing', 'Tecnologia e IA', 'Consultoria e Marketing juntos', 'Ainda não sei'];
+const segmentosOpc = ['Educação', 'Comércio e varejo', 'Serviços e negócios locais', 'Pequena ou média empresa', 'Empresa em expansão', 'Outro'];
+---
+<Base
+  titulo="Contato"
+  descricao="Fale com a MSXHUB pelo WhatsApp ou pelo formulário comercial. Consultoria empresarial, agência de marketing, tecnologia e IA."
+  busca="Página de contato da MSXHUB com botão de WhatsApp e formulário comercial: nome, empresa, cargo, e-mail, telefone, área de interesse, segmento e mensagem. O formulário monta a mensagem e a envia pelo WhatsApp."
+>
+  <TopoPagina rotulo="Contato" titulo="Vamos conversar sobre o seu negócio." texto="Conte um pouco sobre a sua empresa ou instituição. Nossa equipe responde pelo WhatsApp.">
+    <div class="botoes"><BotaoContato texto="Chamar no WhatsApp" estilo="claro" /></div>
+    {!site.whatsapp && <p class="aviso">Número de WhatsApp<Pendente /></p>}
+  </TopoPagina>
+
+  <section class="faixa">
+    <div class="miolo grade">
+      <form id="form-contato" class="form" novalidate>
+        <h2>Formulário comercial</h2>
+        <div class="linha2">
+          <label for="f-nome">Nome<input id="f-nome" name="nome" autocomplete="name" required /></label>
+          <label for="f-empresa">Empresa ou instituição<input id="f-empresa" name="empresa" autocomplete="organization" required /></label>
+        </div>
+        <div class="linha2">
+          <label for="f-cargo">Cargo<input id="f-cargo" name="cargo" autocomplete="organization-title" placeholder="Ex.: diretor, gestor, mantenedor" /></label>
+          <label for="f-telefone">WhatsApp<input id="f-telefone" name="telefone" type="tel" autocomplete="tel" inputmode="tel" placeholder="(00) 00000-0000" required /></label>
+        </div>
+        <label for="f-email">E-mail<input id="f-email" name="email" type="email" autocomplete="email" /></label>
+        <div class="linha2">
+          <label for="f-interesse">Área de interesse
+            <select id="f-interesse" name="interesse">{interesses.map((i) => <option>{i}</option>)}</select>
+          </label>
+          <label for="f-segmento">Segmento
+            <select id="f-segmento" name="segmento">{segmentosOpc.map((s) => <option>{s}</option>)}</select>
+          </label>
+        </div>
+        <label for="f-mensagem">Como podemos ajudar?<textarea id="f-mensagem" name="mensagem" rows="5" placeholder="Conte o principal desafio da sua empresa hoje."></textarea></label>
+        <p class="erro" id="f-erro" role="alert" hidden>Preencha nome, empresa e WhatsApp para continuar.</p>
+        <button class="botao" type="submit"><Icone nome="whatsapp" />Enviar pelo WhatsApp</button>
+        <p class="nota">Ao enviar, sua mensagem é aberta no WhatsApp para você confirmar o envio. Seus dados são usados apenas para responder ao seu contato.</p>
+
+        <div class="pronto" id="f-pronto" hidden>
+          <h3>Sua mensagem está pronta.</h3>
+          <p id="f-pronto-txt">Toque no botão abaixo para enviá-la pelo WhatsApp.</p>
+          <pre id="f-previa"></pre>
+          <div class="botoes">
+            <a class="botao" id="f-abrir" href="#" target="_blank" rel="noopener" data-evento="whatsapp"><Icone nome="whatsapp" />Abrir no WhatsApp</a>
+            <button class="botao contorno" type="button" id="f-copiar">Copiar mensagem</button>
+          </div>
+        </div>
+      </form>
+
+      <aside class="lado">
+        <div class="cartao">
+          <h2>Atendimento</h2>
+          <ul>
+            <li><span class="icone"><Icone nome="whatsapp" /></span><div><b>WhatsApp</b><span>{site.whatsapp ? `+${site.whatsapp}` : 'Número'}{!site.whatsapp && <Pendente />}</span></div></li>
+            <li><span class="icone"><Icone nome="email" /></span><div><b>E-mail</b><span>{site.email || 'Endereço'}{!site.email && <Pendente />}</span></div></li>
+            <li><span class="icone"><Icone nome="instagram" /></span><div><b>Instagram</b><a href={`https://www.instagram.com/${site.instagram}/`} target="_blank" rel="noopener">@{site.instagram}</a></div></li>
+            <li><span class="icone"><Icone nome="local" /></span><div><b>Localização</b><span>{site.cidade || 'Cidade'}{!site.cidade && <Pendente />}</span></div></li>
+          </ul>
+        </div>
+        <div class="cartao escuro">
+          <h2>Para quem é este contato</h2>
+          <p>Empresários, gestores e mantenedores de instituições de ensino interessados em consultoria empresarial ou serviços de marketing.</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <script is:inline slot="fim" define:vars={{ numero: site.whatsapp }}>
+  {
+    const f = document.getElementById('form-contato');
+    const $ = (id) => document.getElementById(id);
+    const pronto = $('f-pronto'), previa = $('f-previa'), abrir = $('f-abrir'), erro = $('f-erro');
+    let texto = '';
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const v = (id) => $(id).value.trim();
+      if (!v('f-nome') || !v('f-empresa') || !v('f-telefone')) {
+        erro.hidden = false;
+        (!v('f-nome') ? $('f-nome') : !v('f-empresa') ? $('f-empresa') : $('f-telefone')).focus();
+        return;
+      }
+      erro.hidden = true;
+      const linhas = ['Olá, equipe MSXHUB! Vim pelo site.', '', `Nome: ${v('f-nome')}`, `Empresa: ${v('f-empresa')}`];
+      if (v('f-cargo')) linhas.push(`Cargo: ${v('f-cargo')}`);
+      linhas.push(`WhatsApp: ${v('f-telefone')}`);
+      if (v('f-email')) linhas.push(`E-mail: ${v('f-email')}`);
+      linhas.push(`Interesse: ${v('f-interesse')}`, `Segmento: ${v('f-segmento')}`);
+      if (v('f-mensagem')) linhas.push('', `Mensagem: ${v('f-mensagem')}`);
+      texto = linhas.join('\n');
+      previa.textContent = texto;
+      if (numero) {
+        abrir.href = `https://wa.me/${numero}?text=${encodeURIComponent(texto)}`;
+        abrir.hidden = false;
+        $('f-pronto-txt').textContent = 'Toque no botão abaixo para enviá-la pelo WhatsApp.';
+      } else {
+        abrir.hidden = true;
+        $('f-pronto-txt').textContent = 'O número de WhatsApp da MSXHUB ainda será configurado. Por enquanto, copie a mensagem abaixo.';
+      }
+      pronto.hidden = false;
+      pronto.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (window.gtag) window.gtag('event', 'generate_lead', { interesse: v('f-interesse') });
+      if (window.fbq) window.fbq('track', 'Lead');
+    });
+    $('f-copiar').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(texto); $('f-copiar').textContent = 'Mensagem copiada'; }
+      catch { $('f-copiar').textContent = 'Selecione e copie o texto acima'; }
+    });
+  }
+  </script>
+  {previa && (
+    <script type="module" slot="fim" is:inline set:html={`const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})`} />
+  )}
+</Base>
+<style>
+  .aviso { color: var(--apoio-escuro); font-size: 15px; }
+  .grade { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 40px clamp(32px, 5vw, 72px); align-items: start; }
+  .form { display: grid; gap: 18px; }
+  .form h2 { font-size: clamp(26px, 2.6vw, 32px); margin-bottom: 6px; }
+  .linha2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; }
+  label { display: grid; gap: 8px; font-weight: 700; font-size: 15px; color: var(--tinta); }
+  input, select, textarea { font: 500 16px/1.4 var(--fonte); color: var(--tinta); background: #fff; border: 1.5px solid #cdd6e6; border-radius: 10px; padding: 12px 14px; min-height: 48px; width: 100%; }
+  textarea { resize: vertical; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--eletrico); box-shadow: 0 0 0 3px rgba(31, 94, 255, .2); }
+  .form > .botao { justify-self: start; }
+  .nota { font-size: 14px; color: var(--apoio); }
+  .erro { color: #b42318; font-weight: 700; }
+  .pronto { display: grid; gap: 14px; padding: 24px; border-radius: 16px; background: #eef3ff; border: 1px solid #c9d8ff; }
+  .pronto pre { white-space: pre-wrap; font: 500 15px/1.5 var(--fonte); background: #fff; border-radius: 10px; padding: 14px; margin: 0; border: 1px solid var(--linha); }
+  .pronto .botao.contorno { color: var(--marinho); }
+  .lado { display: grid; gap: 20px; }
+  .cartao { padding: 28px; border-radius: 18px; border: 1px solid var(--linha); display: grid; gap: 14px; }
+  .cartao h2 { font-size: 22px; }
+  .cartao ul { display: grid; gap: 16px; }
+  .cartao li { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 14px; align-items: center; }
+  .cartao li div { display: grid; }
+  .cartao li a { color: var(--eletrico); font-weight: 600; }
+  .cartao li span:not(.icone) { color: var(--apoio); }
+  .cartao.escuro { background: var(--marinho); color: #fff; border: 0; background-image: radial-gradient(80% 70% at 100% 0%, rgba(31, 94, 255, .35), transparent 70%); }
+  .cartao.escuro p { color: var(--apoio-escuro); }
+  @media (max-width: 900px) { .grade { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 560px) { .linha2 { grid-template-columns: minmax(0, 1fr); } }
+</style>

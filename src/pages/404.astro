@@ -1,0 +1,15 @@
+---
+import Base from '../layouts/Base.astro';
+import { criarLink } from '../lib/link';
+const l = criarLink(Astro.url);
+---
+<Base titulo="Página não encontrada">
+  <section class="faixa brilho" style="min-height:60vh;display:grid;align-items:center">
+    <div class="miolo" style="display:grid;gap:20px;max-width:640px">
+      <span class="rotulo">Erro 404</span>
+      <h1>Esta página não foi encontrada.</h1>
+      <p class="lead">O endereço pode ter mudado. Volte para o início ou fale com a nossa equipe.</p>
+      <div class="botoes"><a class="botao" href={l('/')}>Ir para o início</a><a class="botao contorno" href={l('/contato/')}>Contato</a></div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,44 @@
+---
+import Base from '../../layouts/Base.astro';
+import TopoPagina from '../../components/TopoPagina.astro';
+import Chamada from '../../components/Chamada.astro';
+import Icone from '../../components/Icone.astro';
+import { artigos, dataBR } from '../../lib/artigos';
+import { criarLink } from '../../lib/link';
+const l = criarLink(Astro.url);
+---
+<Base
+  titulo="Conteúdos"
+  descricao="Artigos e tendências sobre gestão, marketing, educação e tecnologia, por MSXHUB."
+  busca="Página de conteúdos da MSXHUB com artigos sobre estratégia, captação de matrículas em escolas e inteligência artificial nas empresas. Lista de artigos com título, resumo e tempo de leitura."
+>
+  <TopoPagina rotulo="Conteúdos" titulo="Artigos e tendências para quem gere e cresce." texto="Gestão, marketing, educação e tecnologia explicados de forma prática." />
+  <section class="faixa">
+    <div class="miolo">
+      <ul class="artigos">
+        {artigos.map((a) => (
+          <li>
+            <a href={l(`/conteudos/${a.slug}/`)}>
+              <span class="meta"><b>{a.area}</b> · {a.tempo} de leitura</span>
+              <h2>{a.titulo}</h2>
+              <p>{a.resumo}</p>
+              <span class="ler">Ler artigo <Icone nome="seta" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+  <Chamada />
+</Base>
+<style>
+  .artigos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 24px; }
+  .artigos a { display: grid; gap: 14px; align-content: start; height: 100%; padding: 30px; border-radius: 18px; text-decoration: none; background: var(--marinho); color: #fff; background-image: radial-gradient(80% 60% at 100% 0%, rgba(31, 94, 255, .35), transparent 70%); transition: transform .15s ease; }
+  .artigos a:hover { transform: translateY(-3px); }
+  .meta { font-size: 14px; color: var(--apoio-escuro); }
+  .meta b { color: var(--ceu); }
+  .artigos h2 { font-size: 24px; line-height: 1.2; }
+  .artigos p { color: var(--apoio-escuro); font-size: 16px; }
+  .ler { display: inline-flex; gap: 8px; align-items: center; font-weight: 700; color: var(--ceu); margin-top: 6px; }
+  .ler :global(svg) { width: 18px; height: 18px; }
+</style>

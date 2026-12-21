@@ -1,0 +1,17 @@
+---
+// Abertura das páginas internas (fundo com o brilho da logo)
+interface Props { rotulo: string; titulo: string; texto?: string; fundo?: 'brilho' | 'eletrica' }
+const { rotulo, titulo, texto, fundo = 'brilho' } = Astro.props;
+const temIlustra = Astro.slots.has('ilustra');
+---
+<section class:list={['faixa topo-pagina', fundo, { simples: !temIlustra }]}>
+  <div class="miolo">
+    <div class="texto">
+      <span class="rotulo">{rotulo}</span>
+      <h1>{titulo}</h1>
+      {texto && <p class="lead">{texto}</p>}
+      <slot />
+    </div>
+    {temIlustra && <div class="ilustra"><slot name="ilustra" /></div>}
+  </div>
+</section>
